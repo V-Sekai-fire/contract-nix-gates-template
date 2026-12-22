@@ -84,7 +84,10 @@ def run_all(root: Path, state: Path, names: list[str]) -> int:
     except BlockingIOError:
         print("the gates are already running; `nix run .#gates -- status` shows the table")
         return 1
-    commit = git("rev-parse", "--short", "HEAD")
+    try:
+        commit = git("rev-parse", "--short", "--verify", "--quiet", "HEAD")
+    except subprocess.CalledProcessError:
+        commit = "no-commit"  # a project just made from the template
     where = f"Gates at `{commit}`"
     if git("status", "--porcelain"):
         where += " with uncommitted changes"

@@ -72,6 +72,12 @@ class Runner(unittest.TestCase):
         self.script("quiet", "#!/usr/bin/env bash\n# quiet -- planted\nexit 0\n")
         self.assertEqual(self.run_gates("quiet")[0], 1)
 
+    def test_a_repository_with_no_commit_yet_can_run(self):
+        self.git("update-ref", "-d", "HEAD")
+        status, output = self.run_gates("good")
+        self.assertEqual(status, 0, output)
+        self.assertIn("no-commit", output)
+
     def test_unknown_gate_runs_nothing(self):
         self.assertEqual(self.run_gates("nosuch")[0], 2)
 
