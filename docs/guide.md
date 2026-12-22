@@ -5,12 +5,12 @@
 In an empty or existing Git repository:
 
 ```bash
-nix flake init -t "git+https://github.com/V-Sekai-fire/contract-nix-gates-template"
+nix flake init -t github:V-Sekai-fire/contract-nix-gates-template
 git add --all          # a flake sees only the files Git tracks
 nix run .#gates
 ```
 
-`git+https` uses your Git credentials. `nix flake init` does not overwrite a file that exists; it stops and names it.
+`nix flake init` does not overwrite a file that exists; it stops and names it.
 On GitHub, "Use this template" copies the same files.
 
 Then change these:
