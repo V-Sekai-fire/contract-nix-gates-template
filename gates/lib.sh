@@ -77,3 +77,5 @@ finish() {
 	exit 1
 }
 trap finish EXIT
+# Without this a stopped gate reaches finish with status 0 and no failed step, and prints PASS.
+trap 'GATE_FAILED+=("stopped by a signal"); exit 143' HUP INT TERM

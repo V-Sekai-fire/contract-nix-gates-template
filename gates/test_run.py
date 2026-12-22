@@ -92,6 +92,19 @@ class Runner(unittest.TestCase):
         self.assertEqual(status, 0, output)
         self.assertIn("which `scratch` did not see", output)
 
+    def test_a_gate_stopped_by_a_signal_does_not_print_a_pass(self):
+        marker = self.root.parent / "started"
+        self.gate("long", f"touch {marker}; sleep 2")
+        process = subprocess.Popen(
+            ["bash", "gates/long.sh"], cwd=self.root, env=self.environment, stdout=subprocess.PIPE, text=True
+        )
+        while not marker.exists() and process.poll() is None:
+            time.sleep(0.05)
+        process.terminate()
+        output = process.communicate(timeout=20)[0]
+        self.assertNotEqual(process.returncode, 0)
+        self.assertNotIn("PASS", output)
+
     def test_stopping_leaves_nothing_behind_and_a_second_run_is_refused(self):
         marker = self.root.parent / "started"
         self.gate("long", f"echo $$ > {marker}; sleep 60", before="use_scratch_tree")
